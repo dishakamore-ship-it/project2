@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuroShield AI Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="admin-body">
+  <div class="admin-shell">
+    <div class="admin-panel glass-card admin-login-panel" id="admin-login-panel">
+      <h1>NeuroShield Admin</h1>
+      <div class="admin-forms">
+        <div class="admin-form-group">
+          <label>Username</label>
+          <input id="admin-username" type="text" placeholder="admin" />
+        </div>
+        <div class="admin-form-group">
+          <label>Password</label>
+          <input id="admin-password" type="password" placeholder="••••••••" />
+        </div>
+        <button id="admin-login" class="btn btn-primary">Login</button>
+      </div>
+      <p class="admin-note">Default admin credentials: admin / admin123</p>
+    </div>
+
+    <div class="admin-panel glass-card admin-dashboard hidden" id="admin-dashboard">
+      <div class="admin-header">
+        <div>
+          <h2>Admin Command Center</h2>
+          <p>Manage reports, prohibited words and exports.</p>
+        </div>
+        <button id="admin-logout" class="btn btn-secondary">Logout</button>
+      </div>
+      <div class="admin-actions">
+        <button id="export-json" class="btn btn-primary small">Export JSON</button>
+        <button id="export-csv" class="btn btn-primary small">Export CSV</button>
+      </div>
+      <div class="admin-grid">
+        <section class="admin-section">
+          <h3>Forbidden Words</h3>
+          <div class="admin-form-row">
+            <input id="new-word" type="text" placeholder="new forbidden word" />
+            <select id="new-severity"><option>Critical</option><option>High Risk</option><option>Warning</option><option>Safe</option></select>
+            <button id="add-word" class="btn btn-secondary small">Add</button>
+          </div>
+          <div id="forbidden-list" class="admin-list"></div>
+        </section>
+
+        <section class="admin-section">
+          <h3>Report Feed</h3>
+          <div id="admin-report-list" class="admin-report-list"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuroShield AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="scene-backdrop"></div>
+  <header class="topbar">
+    <div class="brand">NeuroShield AI</div>
+    <nav>
+      <a href="#hero">Home</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="/admin">Admin</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hero" class="hero-panel">
+      <div class="hero-glow"></div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">AI SECURITY OPERATIONS CENTER</p>
+          <h1>NeuroShield AI</h1>
+          <p class="hero-subtitle">Real-Time AI Content Moderation &amp; Hallucination Intelligence Platform</p>
+          <div class="hero-actions">
+            <button id="launch-dashboard" class="btn btn-primary">Launch Dashboard</button>
+            <button id="view-demo" class="btn btn-secondary">View Demo</button>
+          </div>
+          <div class="hero-stats">
+            <div><strong>10M+</strong><span>Analyses</span></div>
+            <div><strong>99.8%</strong><span>Accuracy</span></div>
+            <div><strong>500K</strong><span>Threats Blocked</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="brain-shell">
+            <div class="neon-ring ring-1"></div>
+            <div class="neon-ring ring-2"></div>
+            <div class="neon-ring ring-3"></div>
+            <div class="brain-core"></div>
+            <div class="pulse-wave"></div>
+            <div class="shield"></div>
+          </div>
+          <div class="floating-assistant">
+            <div class="astra-holo"></div>
+            <div class="astra-text">ASTRA</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="dashboard-panel hidden">
+      <div class="dashboard-grid">
+        <section class="analytics-cards glass-card">
+          <div class="panel-title">Mission Analytics</div>
+          <div class="cards-grid">
+            <article class="stat-card blue-card"> <span>Safety Score</span><strong id="card-safety">92%</strong> </article>
+            <article class="stat-card purple-card"> <span>Trust Score</span><strong id="card-trust">89%</strong> </article>
+            <article class="stat-card pink-card"> <span>AI Confidence</span><strong id="card-confidence">94%</strong> </article>
+            <article class="stat-card neon-card"> <span>Toxicity</span><strong id="card-toxicity">8%</strong> </article>
+            <article class="stat-card yellow-card"> <span>Hallucination Risk</span><strong id="card-risk">12%</strong> </article>
+            <article class="stat-card teal-card"> <span>Total Analyses</span><strong id="card-total">1.2M</strong> </article>
+          </div>
+        </section>
+
+        <section class="analysis-panel glass-card">
+          <div class="panel-title">AI Analysis Engine</div>
+          <textarea id="analysis-input" placeholder="Paste AI generated content here..."></textarea>
+          <div class="control-row">
+            <label>Strictness <span id="strictness-value">72</span></label>
+            <input id="strictness" type="range" min="0" max="100" value="72" />
+          </div>
+          <div class="action-row">
+            <button id="analyze-btn" class="btn btn-primary">Analyze</button>
+            <button id="clear-btn" class="btn btn-secondary">Clear</button>
+          </div>
+          <div id="scan-log" class="scan-log"></div>
+        </section>
+
+        <section class="report-panel glass-card">
+          <div class="panel-title">AI Report Card</div>
+          <div class="report-grid">
+            <div class="report-value"><span>Safety</span><strong id="report-safety">--</strong></div>
+            <div class="report-value"><span>Trust</span><strong id="report-trust">--</strong></div>
+            <div class="report-value"><span>Hallucination</span><strong id="report-hallucination">--</strong></div>
+            <div class="report-value"><span>Confidence</span><strong id="report-confidence">--</strong></div>
+          </div>
+          <div class="report-block">
+            <h3>Flagged Words</h3>
+            <p id="flagged-list">None detected</p>
+          </div>
+          <div class="report-block">
+            <h3>Suspicious Claims</h3>
+            <p id="suspicious-list">None detected</p>
+          </div>
+          <div class="report-block">
+            <h3>Suggested Improvements</h3>
+            <p id="suggestions">Paste content to see recommendations.</p>
+          </div>
+        </section>
+
+        <section class="history-panel glass-card">
+          <div class="panel-title">Moderation History</div>
+          <div class="history-actions">
+            <input id="search-history" type="search" placeholder="Search saved reports" />
+            <select id="filter-severity"><option value="">All Severities</option><option>Safe</option><option>Warning</option><option>High Risk</option><option>Critical</option></select>
+          </div>
+          <div id="history-list" class="history-list"></div>
+        </section>
+
+        <section class="logs-panel glass-card">
+          <div class="panel-title">Activity Timeline</div>
+          <div id="activity-log" class="activity-log">
+            <div class="log-item"><span>12:01</span><p>Analysis Started</p></div>
+            <div class="log-item"><span>12:02</span><p>Toxic Content Scan Complete</p></div>
+            <div class="log-item"><span>12:03</span><p>Hallucination Detection Complete</p></div>
+            <div class="log-item"><span>12:04</span><p>Report Generated</p></div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div class="astra-assistant glass-card">
+    <div class="astra-avatar"></div>
+    <div>
+      <p class="astra-title">ASTRA</p>
+      <p id="astra-text">Ready to guide your content moderation flow.</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
